@@ -55,12 +55,12 @@
 </footer>
 <script>
 (function () {
-    var params = new URLSearchParams(location.search);
+    const params = new URLSearchParams(location.search);
 
-    var project = params.get('project');
+    const project = params.get('project');
     if (project) {
-        var select = document.getElementById('issue-project');
-        for (var i = 0; i < select.options.length; i++) {
+        const select = document.getElementById('issue-project');
+        for (let i = 0; i < select.options.length; i++) {
             if (select.options[i].value === project) select.value = project;
         }
     }
@@ -71,7 +71,7 @@
         if (!value) return null;
         if (value === '/' || /^\/[^/]/.test(value)) return value;
         try {
-            var url = new URL(value);
+            const url = new URL(value);
             if (url.protocol === 'https:' &&
                 (url.hostname === 'iamfelix1111.github.io' || url.hostname === 'iamfelix.netlify.app'))
                 return url.href;
@@ -81,9 +81,9 @@
         return null;
     }
 
-    var back = safeBack(params.get('back'));
+    const back = safeBack(params.get('back'));
     if (back) {
-        var link = document.querySelector('header .back');
+        const link = document.querySelector('header .back');
         link.href = back;
         link.dataset.i18n = 'back-return';
     }
